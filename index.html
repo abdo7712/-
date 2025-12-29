@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مملكة قمر - الاحتفال الكامل</title>
+    <style>
+        :root { --main-red: #d42424; --gold: #ffd700; --dark: #000; }
+        body { background: var(--dark); color: white; font-family: 'Segoe UI', Tahoma, sans-serif; margin: 0; overflow-x: hidden; scroll-behavior: smooth; }
+        
+        /* شريط التنقل */
+        nav { 
+            background: rgba(15, 15, 15, 0.98); 
+            padding: 15px; position: fixed; top: 0; width: 100%; 
+            z-index: 1000; display: flex; justify-content: center; 
+            gap: 8px; flex-wrap: wrap; border-bottom: 2px solid var(--main-red);
+        }
+        .nav-btn { 
+            background: rgba(255,255,255,0.05); border: 1px solid #333; color: #ccc; 
+            padding: 8px 12px; cursor: pointer; border-radius: 15px; font-size: 0.85rem; transition: 0.3s;
+        }
+        .nav-btn.active { background: var(--main-red); color: white; border-color: var(--gold); transform: scale(1.05); }
+
+        /* الأقسام */
+        .section { display: none; min-height: 100vh; padding: 120px 20px 50px; box-sizing: border-box; animation: fadeIn 0.8s; }
+        .section.active { display: block; }
+
+        /* الصفحة الرئيسية */
+        #home { background: radial-gradient(circle, #2b0000 0%, #000 100%); overflow: hidden; position: relative; }
+        .bday-title { text-align: center; font-size: 2rem; color: var(--gold); text-shadow: 0 0 15px red; margin-bottom: 40px; }
+        
+        .bear-stage { position: relative; height: 350px; width: 100%; max-width: 800px; margin: 0 auto; }
+        .bear { position: absolute; bottom: 20px; width: 110px; transition: 3s cubic-bezier(0.175, 0.885, 0.32, 1.275); text-align: center; z-index: 5; }
+        .bear img { width: 100%; border-radius: 15px; border: 2px solid var(--gold); }
+        #boo-box { left: -150px; }
+        #shalaby-box { right: -150px; }
+
+        /* القلب النابض */
+        .heart-container { position: absolute; top: 40%; left: 50%; transform: translate(-50%, -50%); z-index: 10; text-align: center; }
+        .pulse-heart { font-size: 80px; animation: heartBeat 1.2s infinite; display: inline-block; filter: drop-shadow(0 0 10px red); }
+        .qamar-text { color: white; font-weight: bold; font-size: 1.4rem; margin-top: -55px; position: relative; z-index: 11; text-shadow: 2px 2px 5px black; }
+
+        /* الشبكات (Grid) */
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; max-width: 1200px; margin: 0 auto; }
+        .card { background: #111; padding: 15px; border-radius: 20px; border: 1px solid #222; transition: 0.3s; }
+        .card:hover { border-color: var(--main-red); transform: translateY(-5px); }
+        img, video { width: 100%; border-radius: 15px; object-fit: cover; }
+        audio { width: 100%; margin-top: 10px; }
+
+        /* الرسالة السرية */
+        .secret-box { max-width: 600px; margin: 40px auto; padding: 30px; background: #0a0a0a; border: 2px dashed var(--main-red); border-radius: 20px; line-height: 2; font-size: 1.2rem; text-align: center; }
+
+        @keyframes heartBeat { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.3); } }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        .decor { position: absolute; top: -50px; font-size: 25px; animation: fall linear forwards; z-index: 1; }
+        @keyframes fall { to { transform: translateY(110vh) rotate(360deg); } }
+    </style>
+</head>
+<body onload="startKingdom()">
+
+    <audio id="bgMusic" src="assets/music/birthday.mp3" loop></audio>
+
+    <nav>
+        <button class="nav-btn active" onclick="tab(event, 'home')">🏠 الرئيسية</button>
+        <button class="nav-btn" onclick="tab(event, 'music')">🎵 أغاني سايبهالك</button>
+        <button class="nav-btn" onclick="tab(event, 'photos')">📸 صور ذكريات</button>
+        <button class="nav-btn" onclick="tab(event, 'videos')">🎬 فيديوهات</button>
+        <button class="nav-btn" onclick="tab(event, 'msg')">💌 رسالة سرية</button>
+    </nav>
+
+    <div id="home" class="section active">
+        <div class="bday-title">🎄 HAPPY BIRTHDAY HOPE 🎄<br><small>Happy 25th Birthday</small></div>
+        <div class="bear-stage">
+            <div class="heart-container">
+                <div class="pulse-heart">❤️</div>
+                <div class="qamar-text">QAMAR</div>
+            </div>
+            <div id="boo-box" class="bear">
+                <img src="assets/photo/boo.jpg.jpeg">
+                <p>BOOO</p>
+            </div>
+            <div id="shalaby-box" class="bear">
+                <img src="assets/photo/shalaby.jpg.jpeg">
+                <p>Shalaby</p>
+            </div>
+        </div>
+    </div>
+
+    <div id="music" class="section">
+        <h2 style="text-align:center;">🎵 أغاني سايبهالك</h2>
+        <div class="grid">
+            <div class="card"><p>أغنية 1</p><audio controls src="assets/music/song.mp3.mpeg" class="media"></audio></div>
+            <div class="card"><p>أغنية 2</p><audio controls src="assets/music/song2.mp3.mpeg" class="media"></audio></div>
+            <div class="card"><p>أغنية 3</p><audio controls src="assets/music/song3.mp3.mpeg" class="media"></audio></div>
+            <div class="card"><p>أغنية 4</p><audio controls src="assets/music/song4.mp3.mpeg" class="media"></audio></div>
+            <div class="card"><p>أغنية 5</p><audio controls src="assets/music/song5.mp3.mpeg" class="media"></audio></div>
+            <div class="card"><p>أغنية 6</p><audio controls src="assets/music/song6.mp3.mpeg" class="media"></audio></div>
+            <div class="card"><p>أغنية 7</p><audio controls src="assets/music/song7.mp3.mpeg" class="media"></audio></div>
+            <div class="card"><p>أغنية 8</p><audio controls src="assets/music/song8.mp3.mpeg" class="media"></audio></div>
+            <div class="card"><p>أغنية 9</p><audio controls src="assets/music/song9.mp3.mpeg" class="media"></audio></div>
+            <div class="card"><p>أغنية 10</p><audio controls src="assets/music/song10.mp3.mpeg" class="media"></audio></div>
+        </div>
+    </div>
+
+    <div id="photos" class="section">
+        <h2 style="text-align:center;">📸 صور ذكريات كان نفسي تكون حقيقية</h2>
+        <div class="grid">
+            <div class="card"><img src="assets/photo/love1.jpg.jpeg"></div>
+            <div class="card"><img src="assets/photo/love2.jpg.jpeg"></div>
+            <div class="card"><img src="assets/photo/love3.jpg.jpeg"></div>
+            <div class="card"><img src="assets/photo/love4.jpg.jpeg"></div>
+            <div class="card"><img src="assets/photo/love5.jpg.jpeg"></div>
+            <div class="card"><img src="assets/photo/love6.jpg.jpeg"></div>
+            <div class="card"><img src="assets/photo/love7.jpg.jpeg"></div>
+            <div class="card"><img src="assets/photo/love8.jpg.jpeg"></div>
+            <div class="card"><img src="assets/photo/love9.jpg.jpeg"></div>
+            <div class="card"><img src="assets/photo/love10.jpg.jpeg"></div>
+            <div class="card"><img src="assets/photo/love11.jpg.jpeg"></div>
+            <div class="card"><img src="assets/photo/love12.jpg.jpeg"></div>
+            <div class="card"><img src="assets/photo/love13.jpg.jpeg"></div>
+            <div class="card"><img src="assets/photo/love14.jpg.jpeg"></div>
+            <div class="card"><img src="assets/photo/love15.jpg.jpeg"></div>
+        </div>
+    </div>
+
+    <div id="videos" class="section">
+        <h2 style="text-align:center;">🎬 فيديوهات سايبهالك</h2>
+        <div class="grid">
+            <div class="card"><video controls src="assets/video/v1.mp4" class="media"></video></div>
+            <div class="card"><video controls src="assets/video/v2.mp4" class="media"></video></div>
+            <div class="card"><video controls src="assets/video/v3.mp4" class="media"></video></div>
+            <div class="card"><video controls src="assets/video/v4.mp4" class="media"></video></div>
+            <div class="card"><video controls src="assets/video/v5.mp4" class="media"></video></div>
+            <div class="card"><video controls src="assets/video/v6.mp4" class="media"></video></div>
+            <div class="card"><video controls src="assets/video/v7.mp4" class="media"></video></div>
+        </div>
+    </div>
+
+    <div id="msg" class="section">
+        <div class="secret-box">
+            هسيبك وامشي زي ما انتي عاوزه..ومتخافيش ليلة راس السنه كل صورك او اي حاجه تخصك عندي هتتحذف والصور اللى عاملها دي AI وحذفتهم من عندي اصلا وهعتبرك كانك مدخلتيش حياتي وتبقى من ساعتها حره<br>
+            استودعك الله الذي لا تضيع ودائعه..<br>
+            مع السلامه يا اعز العابرين بحياتي وخلى بالك من نفسك🥹💔         </div>
+    </div>
+
+    <script>
+        function startKingdom() {
+            setTimeout(() => {
+                document.getElementById('boo-box').style.left = '25%';
+                document.getElementById('shalaby-box').style.right = '25%';
+                startSnow();
+                document.getElementById('bgMusic').play().catch(()=>{});
+            }, 1000);
+        }
+
+        function tab(e, id) {
+            document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+            document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+            document.getElementById(id).classList.add('active');
+            e.currentTarget.classList.add('active');
+            document.querySelectorAll('.media').forEach(m => m.pause());
+            window.scrollTo(0,0);
+        }
+
+        function startSnow() {
+            setInterval(() => {
+                const d = document.createElement('div');
+                d.className = 'decor';
+                const items = ['🎈', '❄️', '⭐', '❤️', '🎊'];
+                d.innerHTML = items[Math.floor(Math.random()*items.length)];
+                d.style.left = Math.random()*100 + "vw";
+                d.style.animationDuration = (Math.random()*3+2)+"s";
+                document.body.appendChild(d);
+                setTimeout(() => d.remove(), 5000);
+            }, 300);
+        }
+
+        document.addEventListener('play', (e) => {
+            document.querySelectorAll('.media').forEach(m => { if(m !== e.target) m.pause(); });
+        }, true);
+    </script>
+</body>
+</html>
